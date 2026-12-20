@@ -6,5 +6,4 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
-js/firebase-config.js
 "@ | Out-File -FilePath .gitignore -Encoding utf8
