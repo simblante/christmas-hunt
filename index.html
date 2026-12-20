@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>Christmas Hunt</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="icon" href="/assets/icon (2).png">
+</head>
+<body>
+  <div class="snow-bg" aria-hidden="true"></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar" id="topbar">
+    <button class="icon-btn" id="homeNavBtn" data-icon="home" aria-label="Home"></button>
+    <div class="brand">
+      <span class="brand-text">CHRISTMAS <b>HUNT</b></span>
+      <small>Find the Hidden. Beat the Clock. Win the Christmas Challenge.</small>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="musicBtn" data-icon="music" aria-label="Music"></button>
+      <button class="icon-btn" id="soundBtn" data-icon="sound" aria-label="Sound"></button>
+      <button class="icon-btn" id="settingsBtn" data-icon="settings" aria-label="Settings"></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HOME ============ -->
+    <section id="screenHome" class="screen home-screen active">
+      <div class="home-hero">
+        <h1>CHRISTMAS<br><span>HUNT</span></h1>
+        <p class="tagline">Find the Hidden. Beat the Clock. Win the Christmas Challenge.</p>
+        <div class="home-buttons">
+          <button class="btn primary" id="btnPlaySolo" data-icon="search">Play Solo</button>
+          <button class="btn" id="btnMultiplayer" data-icon="multiplayer">1v1 Multiplayer</button>
+          <button class="btn" id="btnLeaderboard" data-icon="leaderboard">Leaderboard</button>
+          <button class="btn" id="btnHowTo" data-icon="star">How to Play</button>
+          <button class="btn" id="btnSettingsHome" data-icon="settings">Settings</button>
+        </div>
+        <div class="player-name-row">
+          <label for="playerNameInput">Your name (for leaderboard):</label>
+          <input id="playerNameInput" class="input" maxlength="20" placeholder="GUEST" autocomplete="off">
+          <button id="saveNameBtn" class="btn small primary">Save</button>
+          <span id="nameSavedMsg" class="name-saved-msg"></span>
+        </div>
+      </div>
+      <footer class="home-footer">CHRISTMAS HUNT © 2026 · Local progress saved in your browser</footer>
+    </section>
+
+    <!-- ============ LEVEL SELECT ============ -->
+    <section id="screenLevels" class="screen hidden">
+      <div class="screen-head">
+        <button class="icon-btn" data-nav="home" data-icon="back" aria-label="Back"></button>
+        <h2>Select a Level</h2>
+        <span id="levelSelectMode" class="tag">Hidden Object Hunt</span>
+      </div>
+      <div id="levelGrid" class="level-grid"></div>
+    </section>
+
+    <!-- ============ GAME ============ -->
+    <section id="screenGame" class="screen hidden">
+      <div class="game-head">
+        <div class="game-title">
+          <span id="worldTag" class="tag">World 1 · Christmas Village</span>
+          <h2 id="levelName">Level 1</h2>
+        </div>
+        <div class="hud">
+          <div class="hud-box"><span class="hud-label">Time</span><span id="hudTimer">02:00</span></div>
+          <div class="hud-box"><span class="hud-label">Score</span><span id="hudScore">0</span></div>
+          <div class="hud-box"><span class="hud-label">Found</span><span id="hudFound">0/0</span></div>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="scene-wrap">
+          <div id="sceneBox" class="scene-box">
+            <img id="sceneImg" alt="">
+            <div id="hotspotLayer" class="hotspot-layer"></div>
+            <div id="sceneMsg" class="scene-msg hidden"></div>
+          </div>
+          <div class="scene-controls">
+            <button class="btn small" id="btnHint" data-icon="hint">Hint <span id="hintCount">(2)</span></button>
+            <button class="btn small" id="btnPause" data-icon="pause">Pause</button>
+            <button class="btn small" id="btnRestart" data-icon="restart">Restart</button>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <!-- ===== NAME-ONLY MISSION PANEL ===== -->
+          <div id="checklistPanel" class="checklist-panel">
+            <div class="mission-header">
+              <span class="mission-eyebrow">YOUR MISSION</span>
+              <h3 class="mission-title">Find these objects</h3>
+              <div class="mission-progress">
+                <span id="missionCount">0 / 0</span>
+                <div class="mission-progress-bar"><span id="missionProgressBar"></span></div>
+              </div>
+            </div>
+            <div id="checklist" class="checklist"></div>
+          </div>
+
+          <!-- Missing mode info -->
+          <div id="missingInfo" class="missing-info hidden">
+            <h3>Find What's Missing</h3>
+            <p><b id="missingRemaining">0</b> differences remaining</p>
+            <div class="progress-bar"><span id="missingBar"></span></div>
+          </div>
+
+          <div class="progress-bar"><span id="gameProgress"></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="screenResults" class="screen hidden">
+      <div class="results-card">
+        <h2 id="resultsTitle">Level Complete</h2>
+        <div class="stars" id="resultsStars"></div>
+        <div class="results-grid">
+          <div><span>Score</span><b id="rScore">0</b></div>
+          <div><span>Time</span><b id="rTime">0s</b></div>
+          <div><span>Found</span><b id="rFound">0</b></div>
+          <div><span>Mistakes</span><b id="rMistakes">0</b></div>
+          <div><span>Hints</span><b id="rHints">0</b></div>
+          <div><span>Best</span><b id="rBest">0</b></div>
+        </div>
+        <div class="results-actions">
+          <button class="btn primary" id="btnNext" data-icon="next">Next Level</button>
+          <button class="btn" id="btnRetry" data-icon="restart">Retry</button>
+          <button class="btn" id="btnHome" data-icon="home">Home</button>
+        </div>
+      </div>
+    </section>
+
+        <!-- ============ FINALE / CERTIFICATE ============ -->
+    <section id="screenFinale" class="screen hidden">
+      <div class="certificate-wrap">
+        <div class="certificate">
+          <div class="cert-corner cert-corner-tl"></div>
+          <div class="cert-corner cert-corner-tr"></div>
+          <div class="cert-corner cert-corner-bl"></div>
+          <div class="cert-corner cert-corner-br"></div>
+
+          <div class="cert-header">
+            <div class="cert-seal">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.3L12 14.1 7.2 16.6l.9-5.3L4.3 7.6l5.3-.8z"/></svg>
+            </div>
+            <p class="cert-eyebrow">CERTIFICATE OF ACHIEVEMENT</p>
+            <h2 class="cert-title">Christmas Hunt Champion</h2>
+          </div>
+
+          <div class="cert-body">
+            <p class="cert-line">This certifies that</p>
+            <p class="cert-name" id="certName">PLAYER</p>
+            <p class="cert-line">has successfully completed all <b>20 Levels</b> of</p>
+            <p class="cert-game">CHRISTMAS HUNT</p>
+            <p class="cert-line">conquering Christmas Village, Santa's Workshop, Frozen Forest, North Pole Mystery, and The Final Christmas Wish.</p>
+          </div>
+
+          <div class="cert-stats">
+            <div><span>Total Score</span><b id="certScore">0</b></div>
+            <div><span>Total Time</span><b id="certTime">0s</b></div>
+            <div><span>Levels</span><b>20 / 20</b></div>
+          </div>
+
+          <div class="cert-footer">
+            <p class="cert-merry">Merry Christmas &amp; Happy Holidays!</p>
+            <p class="cert-date" id="certDate"></p>
+          </div>
+        </div>
+
+        <div class="cert-actions">
+          <button class="btn primary" id="btnCertHome" data-icon="home">Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEADERBOARD ============ -->
+    <section id="screenLeaderboard" class="screen hidden">
+      <div class="screen-head">
+        <button class="icon-btn" data-nav="home" data-icon="back" aria-label="Back"></button>
+        <h2>Global Leaderboard (Solo Mode)</h2>
+      </div>
+      <div id="leaderboardBody" class="leaderboard-body">
+        <p class="muted">Loading leaderboard…</p>
+      </div>
+    </section>
+
+    <!-- ============ MULTIPLAYER ============ -->
+    <section id="screenMultiplayer" class="screen hidden">
+      <div class="screen-head">
+        <button class="icon-btn" data-nav="home" data-icon="back" aria-label="Back"></button>
+        <h2>1v1 Multiplayer</h2>
+      </div>
+
+      <!-- LOBBY VIEW -->
+      <div id="mpLobby">
+        <div class="mp-wrap">
+          <div class="mp-col">
+            <h3>Create Room</h3>
+            <button class="btn primary" id="btnCreateRoom">Create Room</button>
+            <div id="roomCodeBox" class="room-code hidden"></div>
+          </div>
+          <div class="mp-col">
+            <h3>Join Room</h3>
+            <input id="joinCodeInput" class="input" placeholder="Enter room code" maxlength="6">
+            <button class="btn" id="btnJoinRoom">Join Room</button>
+          </div>
+        </div>
+        <div id="mpStatus" class="mp-status muted">Create or join a room to begin.</div>
+      </div>
+
+      <!-- ROOM VIEW -->
+      <div id="mpRoom" class="hidden">
+        <div class="mp-room-header">
+          <div class="mp-room-info">
+            <span class="mp-label">ROOM CODE</span>
+            <span id="mpRoomCode" class="mp-room-code">----</span>
+          </div>
+          <div class="mp-players">
+            <div class="mp-player-card">
+              <div class="mp-player-name" id="mpHostName">HOST</div>
+              <div class="mp-player-role">HOST</div>
+              <div class="mp-player-progress"><span id="mpHostProgress">0</span> / <span id="mpHostTotal">0</span></div>
+              <div class="mp-player-bar"><span id="mpHostBar"></span></div>
+              <div class="mp-player-online" id="mpHostOnline">●</div>
+            </div>
+            <div class="mp-vs">VS</div>
+            <div class="mp-player-card">
+              <div class="mp-player-name" id="mpGuestName">WAITING…</div>
+              <div class="mp-player-role">GUEST</div>
+              <div class="mp-player-progress"><span id="mpGuestProgress">0</span> / <span id="mpGuestTotal">0</span></div>
+              <div class="mp-player-bar"><span id="mpGuestBar"></span></div>
+              <div class="mp-player-online" id="mpGuestOnline">○</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mpWaiting">
+          <p class="muted">Waiting for opponent… Share this code:</p>
+          <div class="mp-share-code" id="mpShareCode">----</div>
+        </div>
+
+        <div id="mpStartBox" class="hidden">
+          <button class="btn primary" id="btnStartMatch">Start Match</button>
+        </div>
+
+        <div id="mpMatch" class="hidden">
+          <div id="mpSceneBox" class="scene-box">
+            <img id="mpSceneImg" alt="">
+            <div id="mpHotspotLayer" class="hotspot-layer"></div>
+          </div>
+          <div class="mp-match-footer">
+            <div id="mpMatchStatus" class="mp-status">Find the objects!</div>
+            <button class="btn small" id="btnLeaveRoom">Leave Room</button>
+          </div>
+        </div>
+
+        <div id="mpFinish" class="hidden">
+          <div class="mp-finish-card">
+            <h2 id="mpFinishTitle">You Win!</h2>
+            <p id="mpFinishText"></p>
+            <div class="mp-finish-actions">
+              <button class="btn primary" id="btnRematch">Rematch</button>
+              <button class="btn" id="btnFinishHome">Home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO PLAY ============ -->
+    <section id="screenHowTo" class="screen hidden">
+      <div class="screen-head">
+        <button class="icon-btn" data-nav="home" data-icon="back" aria-label="Back"></button>
+        <h2>How to Play</h2>
+      </div>
+      <div class="howto-grid">
+        <div class="howto-card">
+          <h3>Hidden Object Hunt</h3>
+          <ol>
+            <li>Look carefully at the Christmas scene.</li>
+            <li>Read the object checklist on the right.</li>
+            <li>Click the object in the scene to mark it found.</li>
+            <li>Wrong clicks count as mistakes.</li>
+            <li>Finish before the timer reaches zero.</li>
+          </ol>
+        </div>
+        <div class="howto-card">
+          <h3>Find What's Missing</h3>
+          <ol>
+            <li>Two almost identical pictures are shown.</li>
+            <li>Picture B is missing several objects.</li>
+            <li>Click the missing location in Picture B.</li>
+            <li>Wrong clicks count as mistakes.</li>
+            <li>Find every difference before time runs out.</li>
+          </ol>
+        </div>
+        <div class="howto-card">
+          <h3>1v1 Multiplayer</h3>
+          <ol>
+            <li>Create a room or join with a code.</li>
+            <li>Both players get the same level.</li>
+            <li>First to finish wins.</li>
+            <li>If time expires, more finds win; tie goes to fewer mistakes.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SETTINGS MODAL ============ -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close icon-btn" id="modalClose" data-icon="close" aria-label="Close"></button>
+      <h2 id="modalTitle">Settings</h2>
+      <div id="modalBody"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- ============ AUDIO ============ -->
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="js/icons.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script type="module" src="js/firebase-init.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/multiplayer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

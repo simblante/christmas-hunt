@@ -1,0 +1,9 @@
+@"
+node_modules/
+package-lock.json
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+"@ | Out-File -FilePath .gitignore -Encoding utf8

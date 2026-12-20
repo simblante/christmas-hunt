@@ -1,0 +1,50 @@
+@keyframes snow {
+  0% { background-position: 0 0, 40px 55px; }
+  100% { background-position: 0 830px, 40px 885px; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes hintGlow {
+  0%, 100% { background: transparent; border-color: transparent; }
+  50% { background: rgba(233,189,105,.5); border-color: var(--gold); box-shadow: 0 0 20px var(--gold); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.screen.active { animation: fadeIn .3s ease-out; }
+.level-card { animation: fadeIn .3s ease-out backwards; }
+.level-card:nth-child(1) { animation-delay: .02s; }
+.level-card:nth-child(2) { animation-delay: .04s; }
+.level-card:nth-child(3) { animation-delay: .06s; }
+.level-card:nth-child(4) { animation-delay: .08s; }
+.level-card:nth-child(5) { animation-delay: .10s; }
+.level-card:nth-child(n+6) { animation-delay: .12s; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.shake { animation: shake .3s; }
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
